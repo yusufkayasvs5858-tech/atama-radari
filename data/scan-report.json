@@ -1,5 +1,5 @@
 {
-  "lastScanAt": "01.12.2026 11:13:57",
+  "lastScanAt": "02.12.2026 10:26:45",
   "profileUsed": {
     "name": "Ortaöğretim KPSS P94 Adayı",
     "educationLevel": "Ortaöğretim",
@@ -7,15 +7,15 @@
     "kpssScore": 75
   },
   "statistics": {
-    "total": 494,
-    "green": 97,
-    "yellow": 364,
-    "red": 33,
+    "total": 516,
+    "green": 101,
+    "yellow": 380,
+    "red": 35,
     "expired": 2
   },
   "notificationSummary": {
-    "sentCount": 17,
-    "skippedCount": 444,
+    "sentCount": 20,
+    "skippedCount": 461,
     "failCount": 0
   },
   "sources": {
@@ -86,8 +86,8 @@
       "name": "Kamu Personel Alım Portalları",
       "ok": true,
       "state": "SUCCESS",
-      "count": 63,
-      "note": "63 adet bağımsız portal ilanı tarandı"
+      "count": 66,
+      "note": "66 adet bağımsız portal ilanı tarandı"
     }
   }
 }
