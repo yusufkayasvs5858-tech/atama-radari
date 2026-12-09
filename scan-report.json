@@ -1,5 +1,5 @@
 {
-  "lastScanAt": "09.12.2026 16:14:39",
+  "lastScanAt": "09.12.2026 16:21:17",
   "profileUsed": {
     "name": "Ortaöğretim KPSS P94 profili",
     "educationLevel": "Ortaöğretim",
@@ -21,66 +21,66 @@
   "sources": {
     "resmiGazete": {
       "name": "T.C. Resmî Gazete",
-      "ok": false,
-      "state": "TEMP_ERROR",
+      "ok": true,
+      "state": "SUCCESS",
       "count": 0,
-      "note": "Hata: fetch failed"
+      "note": "0 adet Resmî Gazete personel ilanı tarandı"
     },
     "kamuIlan": {
       "name": "Cumhurbaşkanlığı Kamu İlan",
       "ok": false,
       "state": "TEMP_ERROR",
       "count": 0,
-      "note": "Hata: fetch failed"
+      "note": "Erişim Hatası (HTTP 403)"
     },
     "osym": {
       "name": "ÖSYM Başkanlığı",
       "ok": false,
       "state": "TEMP_ERROR",
       "count": 0,
-      "note": "Hata: fetch failed"
+      "note": "Erişim Hatası (HTTP 404)"
     },
     "saglikBakanligi": {
       "name": "T.C. Sağlık Bakanlığı (YHGM)",
-      "ok": false,
-      "state": "TEMP_ERROR",
+      "ok": true,
+      "state": "SUCCESS",
       "count": 0,
-      "note": "Hata: fetch failed"
+      "note": "0 adet güncel Sağlık Bakanlığı personel alım duyurusu tarandı"
     },
     "adaletBakanligi": {
       "name": "T.C. Adalet Bakanlığı (PGM)",
-      "ok": false,
-      "state": "TEMP_ERROR",
+      "ok": true,
+      "state": "SUCCESS",
       "count": 0,
-      "note": "Hata: fetch failed"
+      "note": "0 adet Adalet Bakanlığı duyurusu tarandı"
     },
     "gsb": {
       "name": "T.C. Gençlik ve Spor Bakanlığı",
       "ok": false,
       "state": "TEMP_ERROR",
       "count": 0,
-      "note": "Hata: fetch failed"
+      "note": "Hata: Zaman aşımı (Timeout)"
     },
     "iskur": {
       "name": "T.C. İŞKUR (Kamu Alımları)",
-      "ok": false,
-      "state": "TEMP_ERROR",
-      "count": 0,
-      "note": "Geçici Hata: fetch failed"
+      "ok": true,
+      "state": "SUCCESS",
+      "count": 2,
+      "note": "2 adet İŞKUR kamu duyurusu bulundu"
     },
     "kariyerKapisi": {
       "name": "CBİKO Kariyer Kapısı",
-      "ok": false,
-      "state": "TEMP_ERROR",
+      "ok": true,
+      "state": "REACHABLE_NO_SCRAPE",
       "count": 0,
-      "note": "Geçici Hata: fetch failed"
+      "note": "Erişilebilir (HTTP 200) — İstemci SPA arayüzü nedeniyle ana sayfa izleniyor"
     },
     "kariyerNet": {
       "name": "Kariyer.net (Kamu & Memur)",
       "ok": false,
       "state": "TEMP_ERROR",
       "count": 0,
-      "note": "Hata: fetch failed"
+      "note": "Erişim Hatası (HTTP 403)"
     },
     "kamuHaberPortallari": {
       "name": "Kamu Personel Alım Portalları",
