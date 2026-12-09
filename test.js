@@ -96,17 +96,50 @@ runTest('QUALIFICATIONS_DB sözlük bütünlüğü', () => {
 console.log('\n🎯 4. Aday Profili Eşleştirme Motoru:');
 runTest('Tam uyumlu Ortaöğretim P94 ilanı -> YEŞİL olmalı', () => {
   const posting = {
-    title: 'Adalet Bakanlığı Sözleşmeli İnfaz ve Koruma Memuru Alımı',
+    title: 'Adalet Bakanlığı Sözleşmeli Zabıt Katibi Alımı',
     institution: 'T.C. Adalet Bakanlığı',
     educationLevel: 'Ortaöğretim',
     kpssType: 'P94',
     minKpssScore: 70,
     deadline: '31.12.2028',
-    qualificationCodes: ['2001']
+    qualificationCodes: ['2001'],
+    url: 'https://example.gov.tr/ilan/123',
+    details: 'Zabıt Katibi alımında ortaöğretim mezunu, KPSS P94 puanı en az 70 ve 2001 niteliği aranır.'
   };
   const result = classifyPosting(posting, DEFAULT_PROFILE);
   assert.strictEqual(result.status, 'YESIL', 'Durum YEŞİL olmalı');
   assert(result.matchScore >= 80, 'Puan 80 üstü olmalı');
+});
+
+runTest('2001/6506 kodu yazmayan lise mezunu hedef kadro kabul edilmeli', () => {
+  const posting = {
+    title: 'Büro Personeli Alımı',
+    institution: 'T.C. Kamu Kurumu',
+    url: 'https://example.gov.tr/ilan/lise-buro',
+    city: 'Türkiye Geneli',
+    details: 'Büro personeli kadrosu için lise mezunu olmak yeterlidir.'
+  };
+  const result = classifyPosting(posting, DEFAULT_PROFILE);
+  assert.strictEqual(result.accepted, true);
+  assert.strictEqual(result.status, 'YESIL');
+});
+
+runTest('20 yaş şartı bulunan hedef kadro elenmeli', () => {
+  const result = classifyPosting({ title: 'Destek Personeli Alımı', url: 'https://example.gov.tr/ilan/20', educationLevel: 'Ortaöğretim', qualificationCodes: ['2001'], details: 'Adayların en az 20 yaşında olması gerekir.' }, DEFAULT_PROFILE);
+  assert.strictEqual(result.accepted, false);
+  assert(result.matchReason.includes('Yaş Şartı'));
+});
+
+runTest('Uygun lise kadrosu yanında zorunlu teknisyenlik varsa elenmeli', () => {
+  const result = classifyPosting({ title: 'Destek Personeli Alımı', url: 'https://example.gov.tr/ilan/teknik', educationLevel: 'Ortaöğretim', qualificationCodes: ['2001'], details: 'Ortaöğretim mezunu ve elektrik teknisyeni meslek lisesi alan mezunu olma şartı aranır.' }, DEFAULT_PROFILE);
+  assert.strictEqual(result.accepted, false);
+  assert(result.matchReason.includes('Meslek Lisesi/Sertifika'));
+});
+
+runTest('Başka şehirde ikamet şartı bulunan ilan elenmeli', () => {
+  const result = classifyPosting({ title: 'Destek Personeli Alımı', url: 'https://example.gov.tr/ilan/ankara', city: 'Türkiye Geneli', educationLevel: 'Ortaöğretim', qualificationCodes: ['2001'], details: 'Ankara ilinde ikamet eden adaylar başvurabilir.' }, DEFAULT_PROFILE);
+  assert.strictEqual(result.accepted, false);
+  assert(result.matchReason.includes('İkamet'));
 });
 
 runTest('Yalnızca Lisans gerektiren ilan -> KIRMIZI olmalı', () => {
