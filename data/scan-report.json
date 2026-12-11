@@ -1,5 +1,5 @@
 {
-  "lastScanAt": "11.12.2026 00:41:50",
+  "lastScanAt": "11.12.2026 14:17:51",
   "profileUsed": {
     "name": "Ortaöğretim KPSS P94 profili",
     "educationLevel": "Ortaöğretim",
@@ -86,8 +86,8 @@
       "name": "Kamu Personel Alım Portalları",
       "ok": true,
       "state": "SUCCESS",
-      "count": 61,
-      "note": "61 adet bağımsız portal ilanı tarandı"
+      "count": 63,
+      "note": "63 adet bağımsız portal ilanı tarandı"
     }
   }
 }
