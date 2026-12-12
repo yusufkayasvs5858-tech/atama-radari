@@ -4,18 +4,18 @@
     "name": "Ortaöğretim KPSS P94 profili",
     "educationLevel": "Ortaöğretim",
     "kpssType": "P94",
-    "kpssScore": 78.0257
+    "kpssScore": 78.08
   },
   "statistics": {
-    "total": 0,
-    "green": 0,
-    "yellow": 0,
+    "total": 16,
+    "green": 14,
+    "yellow": 2,
     "red": 0,
     "expired": 0
   },
   "notificationSummary": {
-    "sentCount": 0,
-    "skippedCount": 0,
+    "sentCount": 12,
+    "skippedCount": 2,
     "failCount": 0
   },
   "sources": {
