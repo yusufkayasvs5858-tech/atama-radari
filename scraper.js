@@ -52,6 +52,8 @@ async function main() {
     }
     acceptedScraped++;
     const previous = old.find((p) => identityKeys(p).some((k) => identityKeys(item).includes(k)));
+    const warnSuffix = result.warnings && result.warnings.length ? ` | Uyarı: ${result.warnings.join('; ')}` : '';
+    console.log(`[KABUL] ${item.title} | ${result.status}${warnSuffix} | ${item.url}`);
     add({ ...item, ...result, firstSeenAt: previous?.firstSeenAt || timestamp, lastUpdatedAt: timestamp });
   }
   // Retain only previously accepted records that still pass every current hard filter.
@@ -66,7 +68,9 @@ async function main() {
   }
 
   const postings = [...kept.values()];
-  const stats = { total: postings.length, green: postings.length, yellow: 0, red: 0, expired: 0 };
+  const greenCount = postings.filter((p) => p.status === 'YESIL').length;
+  const yellowCount = postings.filter((p) => p.status === 'SARI').length;
+  const stats = { total: postings.length, green: greenCount, yellow: yellowCount, red: 0, expired: 0 };
   const rejectedScraped = scraped.length - acceptedScraped;
   const rejectedPreviouslyStored = old.length - acceptedPreviouslyStored;
   console.log(`[ÖZET] Bu taramada çekilen: ${scraped.length} | Yeni kabul: ${acceptedScraped} | Yeni elenen: ${rejectedScraped}`);
@@ -79,8 +83,7 @@ async function main() {
     const report = { lastScanAt: timestamp, profileUsed: { name: profile.name, educationLevel: profile.educationLevel, kpssType: profile.kpss.type, kpssScore: profile.kpss.score }, statistics: stats, notificationSummary: notifyReport, sources: sourcesReport };
     for (const file of paths.report) atomicWriteJson(file, report);
   }
-  console.log(`[SONUÇ] Aktif uygun ilan ${postings.length} | Bildirim ${notifyReport.sentCount} | Dry-run ${dryRun}`);
-  for (const item of postings) console.log(`[KABUL] ${item.title} | ${item.url}`);
+  console.log(`[SONUÇ] Aktif uygun ilan ${postings.length} (YEŞİL: ${greenCount}, SARI: ${yellowCount}) | Bildirim ${notifyReport.sentCount} | Dry-run ${dryRun}`);
   return { scraped: scraped.length, accepted: acceptedScraped, rejected: rejectedScraped, acceptedPreviouslyStored, rejectedPreviouslyStored, dryRun };
 }
 
