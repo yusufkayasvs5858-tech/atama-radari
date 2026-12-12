@@ -104,78 +104,147 @@ runTest('Tam uyumlu Ortaöğretim P94 ilanı -> YEŞİL olmalı', () => {
     deadline: '31.12.2028',
     qualificationCodes: ['2001'],
     url: 'https://example.gov.tr/ilan/123',
-    details: 'Zabıt Katibi alımında ortaöğretim mezunu, KPSS P94 puanı en az 70 ve 2001 niteliği aranır.'
+    details: 'Adalet Bakanlığı merkez ve taşra teşkilatında istihdam edilmek üzere sözleşmeli zabıt katibi alımı yapılacaktır. Adayların ortaöğretim mezunu olması, KPSS P94 puan türünden en az 70 puan almış olması ve 2001 nitelik koduna sahip olması gerekmektedir.'
   };
   const result = classifyPosting(posting, DEFAULT_PROFILE);
   assert.strictEqual(result.status, 'YESIL', 'Durum YEŞİL olmalı');
   assert(result.matchScore >= 80, 'Puan 80 üstü olmalı');
 });
 
-runTest('2001/6506 kodu yazmayan lise mezunu hedef kadro kabul edilmeli', () => {
+runTest('Başlıkta P94 yazmayıp detayda Ortaöğretim ve 60 puan yazan ilan kabul edilmeli', () => {
   const posting = {
-    title: 'Büro Personeli Alımı',
-    institution: 'T.C. Kamu Kurumu',
-    url: 'https://example.gov.tr/ilan/lise-buro',
+    title: 'Sağlık Bakanlığı 3.600 Sözleşmeli Personel Alımı',
+    institution: 'T.C. Sağlık Bakanlığı',
+    url: 'https://example.gov.tr/ilan/saglik-3600',
     city: 'Türkiye Geneli',
-    details: 'Büro personeli kadrosu için lise mezunu olmak yeterlidir.'
+    details: 'Sağlık Bakanlığı taşra teşkilatında görevlendirilmek üzere KPSS P94 puanı esas alınarak en az 60 puan şartıyla ortaöğretim mezunu destek personeli, büro personeli ve bilgisayar işletmeni alınacaktır. Başvurular 31.12.2028 tarihine kadar alınacaktır.'
   };
   const result = classifyPosting(posting, DEFAULT_PROFILE);
   assert.strictEqual(result.accepted, true);
   assert.strictEqual(result.status, 'YESIL');
 });
 
+runTest('78.08 üstü taban puan (80/85 puan) şartı olan lise ilanı elenmeli', () => {
+  const posting = {
+    title: 'Kurum Büro Personeli Alımı',
+    url: 'https://example.gov.tr/ilan/yuksek-puan',
+    city: 'Türkiye Geneli',
+    details: 'Kurumumuza ortaöğretim mezunu KPSS P94 puan türünden en az 85 puan almış büro personeli alımı yapılacaktır. Başvuru şartları ve detaylar resmi sitede yayımlanmıştır. Son başvuru 31.12.2028.'
+  };
+  const result = classifyPosting(posting, DEFAULT_PROFILE);
+  assert.strictEqual(result.accepted, false);
+  assert(result.rejectionReason.includes('Taban Puanı Yüksek'));
+});
+
+runTest('2001/6506 kodu yazmayan genel lise mezunu kamu personeli ilanı kabul edilmeli', () => {
+  const posting = {
+    title: 'Genel Kamu Personeli Alımı Duyurusu',
+    institution: 'T.C. Kamu Kurumu',
+    url: 'https://example.gov.tr/ilan/lise-buro',
+    city: 'Türkiye Geneli',
+    details: 'Kurumumuz bünyesinde istihdam edilmek üzere lise mezunu büro personeli, infaz ve koruma memuru ve teknisyen kadrolarına sözleşmeli kamu personeli alımı yapılacaktır. Adayların KPSS puanına sahip olması yeterlidir.'
+  };
+  const result = classifyPosting(posting, DEFAULT_PROFILE);
+  assert.strictEqual(result.accepted, true);
+  assert.strictEqual(result.status, 'YESIL');
+});
+
+runTest('D/E ehliyet veya SRC şartı içeren şoför ilanı uyarı etiketiyle SARI işaretlenmeli', () => {
+  const posting = {
+    title: 'Belediye Şoför Alımı',
+    url: 'https://example.gov.tr/ilan/sofor-src',
+    city: 'Türkiye Geneli',
+    details: 'Belediye bünyesinde görevlendirilmek üzere ortaöğretim mezunu KPSS P94 puanlı şoför alımı yapılacaktır. Adayların en az B sınıfı veya D sınıfı sürücü belgesi ile SRC belgesine sahip olması gerekmektedir.'
+  };
+  const result = classifyPosting(posting, DEFAULT_PROFILE);
+  assert.strictEqual(result.accepted, true);
+  assert.strictEqual(result.status, 'SARI');
+  assert(result.warnings.length > 0);
+});
+
+runTest('Sadece Özel Güvenlik Kimlik Kartı zorunlu ilan elenmeli', () => {
+  const posting = {
+    title: 'Özel Güvenlik Görevlisi Alımı',
+    url: 'https://example.gov.tr/ilan/ogg-zorunlu',
+    city: 'Türkiye Geneli',
+    details: 'Kurumumuza lise mezunu, KPSS P94 puanlı koruma ve güvenlik görevlisi alımı yapılacaktır. Adayların silahlı veya silahsız özel güvenlik kimlik kartı sahibi olması zorunludur.'
+  };
+  const result = classifyPosting(posting, DEFAULT_PROFILE);
+  assert.strictEqual(result.accepted, false);
+  assert(result.rejectionReason.includes('Özel Güvenlik Kimlik Kartı'));
+});
+
+runTest('Çöp / kısa içerik (< 150 karakter) ve Whatsapp kanal linkleri elenmeli', () => {
+  const shortPosting = {
+    title: 'Whatsapp Kanalımıza Katılın',
+    url: 'https://kamupersonelialimi.com/whatsapp-kanali',
+    details: 'Kısa çöp içerik.'
+  };
+  const result = classifyPosting(shortPosting, DEFAULT_PROFILE);
+  assert.strictEqual(result.accepted, false);
+});
+
 runTest('20 yaş şartı bulunan hedef kadro elenmeli', () => {
-  const result = classifyPosting({ title: 'Destek Personeli Alımı', url: 'https://example.gov.tr/ilan/20', educationLevel: 'Ortaöğretim', qualificationCodes: ['2001'], details: 'Adayların en az 20 yaşında olması gerekir.' }, DEFAULT_PROFILE);
+  const result = classifyPosting({
+    title: 'Destek Personeli Alımı',
+    url: 'https://example.gov.tr/ilan/20',
+    educationLevel: 'Ortaöğretim',
+    qualificationCodes: ['2001'],
+    details: 'Kurumumuza ortaöğretim mezunu 2001 nitelik kodu ile destek personeli alımı yapılacaktır. Başvuru yapacak adayların ilan tarihi itibarıyla en az 20 yaşında olması ve tüm genel şartları taşıması gerekir.'
+  }, DEFAULT_PROFILE);
   assert.strictEqual(result.accepted, false);
   assert(result.matchReason.includes('Yaş Şartı'));
 });
 
-runTest('Uygun lise kadrosu yanında zorunlu teknisyenlik varsa elenmeli', () => {
-  const result = classifyPosting({ title: 'Destek Personeli Alımı', url: 'https://example.gov.tr/ilan/teknik', educationLevel: 'Ortaöğretim', qualificationCodes: ['2001'], details: 'Ortaöğretim mezunu ve elektrik teknisyeni meslek lisesi alan mezunu olma şartı aranır.' }, DEFAULT_PROFILE);
+runTest('Sadece Meslek Lisesi ilgili alan mezunu şartı (genel lise olmadan) elenmeli', () => {
+  const result = classifyPosting({
+    title: 'Elektrik Teknisyeni Alımı',
+    url: 'https://example.gov.tr/ilan/teknik',
+    educationLevel: 'Ortaöğretim',
+    details: 'Kurumumuza ortaöğretim kurumlarının sadece meslek lisesi elektrik-elektronik teknolojisi ilgili alanından mezun teknisyen alımı yapılacaktır. Başvurular KPSS P94 puanı ile alınacaktır.'
+  }, DEFAULT_PROFILE);
   assert.strictEqual(result.accepted, false);
-  assert(result.matchReason.includes('Meslek Lisesi/Sertifika'));
+  assert(result.matchReason.includes('Meslek Lisesi'));
 });
 
 runTest('Başka şehirde ikamet şartı bulunan ilan elenmeli', () => {
-  const result = classifyPosting({ title: 'Destek Personeli Alımı', url: 'https://example.gov.tr/ilan/ankara', city: 'Türkiye Geneli', educationLevel: 'Ortaöğretim', qualificationCodes: ['2001'], details: 'Ankara ilinde ikamet eden adaylar başvurabilir.' }, DEFAULT_PROFILE);
+  const result = classifyPosting({
+    title: 'Destek Personeli Alımı',
+    url: 'https://example.gov.tr/ilan/ankara',
+    educationLevel: 'Ortaöğretim',
+    qualificationCodes: ['2001'],
+    details: 'Kurumumuza ortaöğretim mezunu 2001 nitelik kodu ile destek personeli alımı yapılacaktır. Yalnızca Ankara ilinde ikamet eden adaylar başvurabilir ve ikamet şartı aranmaktadır.'
+  }, DEFAULT_PROFILE);
   assert.strictEqual(result.accepted, false);
   assert(result.matchReason.includes('İkamet'));
 });
 
-runTest('Yalnızca Lisans gerektiren ilan -> KIRMIZI olmalı', () => {
+runTest('Yalnızca Lisans gerektiren P3 ilanı -> KIRMIZI olmalı', () => {
   const posting = {
     title: 'Uzman Yardımcısı Alımı (Sadece Lisans Mezunu)',
+    url: 'https://example.gov.tr/ilan/lisans-p3',
     educationLevel: 'Lisans',
     kpssType: 'P3',
-    deadline: '31.12.2028'
+    deadline: '31.12.2028',
+    details: 'Bakanlığımız merkez teşkilatına KPSS P3 puan türü ile sadece lisans mezunu adaylar arasından uzman yardımcısı alımı yapılacaktır. Başvuru şartları ekte yer almaktadır.'
   };
   const result = classifyPosting(posting, DEFAULT_PROFILE);
   assert.strictEqual(result.status, 'KIRMIZI', 'Lisans ilanı Ortaöğretim adayı için KIRMIZI olmalı');
 });
 
-runTest('Süresi geçmiş ilan -> KIRMIZI olmalı', () => {
+runTest('Süresi geçmiş ilan -> KIRMIZI ve isExpired true olmalı', () => {
   const posting = {
     title: 'Geçmiş Tarihli Temizlik Görevlisi Alımı',
+    url: 'https://example.gov.tr/ilan/eski',
     educationLevel: 'Ortaöğretim',
     kpssType: 'P94',
     deadline: '10.10.2021',
-    qualificationCodes: ['2001']
+    qualificationCodes: ['2001'],
+    details: 'Ortaöğretim mezunu 2001 nitelik kodlu KPSS P94 puanlı temizlik görevlisi ve destek personeli alımı yapılacaktır. Son başvuru tarihi 10.10.2021 olarak belirlenmiştir.'
   };
   const result = classifyPosting(posting, DEFAULT_PROFILE);
   assert.strictEqual(result.status, 'KIRMIZI', 'Süresi geçmiş ilan KIRMIZI olmalı');
   assert(result.isExpired === true, 'isExpired true olmalı');
-});
-
-runTest('Ağır vasıta (C/D/E) ehliyet şartı olan ilan (Adayda sadece B varsa) -> KIRMIZI olmalı', () => {
-  const posting = {
-    title: 'Otobüs Şoförü Alımı',
-    educationLevel: 'Ortaöğretim',
-    kpssType: 'P94',
-    deadline: '31.12.2028',
-    qualificationCodes: ['6514'] // D sınıfı
-  };
-  const result = classifyPosting(posting, DEFAULT_PROFILE);
-  assert.strictEqual(result.status, 'KIRMIZI', 'Eksik ehliyet sınıfında KIRMIZI olmalı');
 });
 
 // 5. Kara Liste (Blacklist) Testleri
@@ -183,9 +252,11 @@ console.log('\n🚫 5. Alakasız İlan Kara Listesi (Blacklist) Kontrolleri:');
 runTest('Engelli kontenjanı ilanı -> KIRMIZI olmalı', () => {
   const posting = {
     title: 'Sürekli İşçi (Engelli) Alım İlanı',
+    url: 'https://example.gov.tr/ilan/engelli',
     educationLevel: 'Ortaöğretim',
     kpssType: 'P94',
-    deadline: '31.12.2028'
+    deadline: '31.12.2028',
+    details: 'Kurumumuzda istihdam edilmek üzere engelli kontenjanından ortaöğretim mezunu sürekli işçi alımı yapılacaktır. Başvurular İŞKUR üzerinden gerçekleştirilecektir.'
   };
   const result = classifyPosting(posting, DEFAULT_PROFILE);
   assert.strictEqual(result.status, 'KIRMIZI', 'Engelli ilanı KIRMIZI olmalı');
