@@ -1,5 +1,5 @@
 {
-  "lastScanAt": "13.12.2026 12:23:54",
+  "lastScanAt": "14.12.2026 04:30:28",
   "profileUsed": {
     "name": "Ortaöğretim KPSS P94 profili",
     "educationLevel": "Ortaöğretim",
@@ -7,14 +7,14 @@
     "kpssScore": 78.08
   },
   "statistics": {
-    "total": 20,
-    "green": 18,
+    "total": 21,
+    "green": 19,
     "yellow": 2,
     "red": 0,
     "expired": 0
   },
   "notificationSummary": {
-    "sentCount": 0,
+    "sentCount": 1,
     "skippedCount": 18,
     "failCount": 0
   },
