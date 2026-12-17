@@ -1,5 +1,5 @@
 {
-  "lastScanAt": "17.12.2026 10:56:58",
+  "lastScanAt": "17.12.2026 17:49:29",
   "profileUsed": {
     "name": "Ortaöğretim KPSS P94 profili",
     "educationLevel": "Ortaöğretim",
@@ -7,14 +7,14 @@
     "kpssScore": 78.08
   },
   "statistics": {
-    "total": 32,
-    "green": 27,
-    "yellow": 5,
+    "total": 37,
+    "green": 31,
+    "yellow": 6,
     "red": 0,
     "expired": 0
   },
   "notificationSummary": {
-    "sentCount": 0,
+    "sentCount": 4,
     "skippedCount": 27,
     "failCount": 0
   },
@@ -38,7 +38,7 @@
       "ok": false,
       "state": "TEMP_ERROR",
       "count": 0,
-      "note": "Erişim Hatası (HTTP 503)"
+      "note": "Erişim Hatası (HTTP 404)"
     },
     "saglikBakanligi": {
       "name": "T.C. Sağlık Bakanlığı (YHGM)",
@@ -86,8 +86,8 @@
       "name": "Kamu Personel Alım Portalları",
       "ok": true,
       "state": "SUCCESS",
-      "count": 0,
-      "note": "0 adet bağımsız portal ilanı tarandı"
+      "count": 69,
+      "note": "69 adet bağımsız portal ilanı tarandı"
     }
   }
 }
