@@ -1,5 +1,5 @@
 {
-  "lastScanAt": "19.12.2026 10:16:15",
+  "lastScanAt": "19.12.2026 16:45:48",
   "profileUsed": {
     "name": "Ortaöğretim KPSS P94 profili",
     "educationLevel": "Ortaöğretim",
@@ -14,31 +14,31 @@
     "expired": 0
   },
   "notificationSummary": {
-    "sentCount": 2,
-    "skippedCount": 34,
+    "sentCount": 0,
+    "skippedCount": 36,
     "failCount": 0
   },
   "sources": {
     "resmiGazete": {
       "name": "T.C. Resmî Gazete",
-      "ok": true,
-      "state": "SUCCESS",
+      "ok": false,
+      "state": "TEMP_ERROR",
       "count": 0,
-      "note": "0 adet Resmî Gazete personel ilanı tarandı"
+      "note": "Hata: Zaman aşımı (Timeout)"
     },
     "kamuIlan": {
       "name": "Cumhurbaşkanlığı Kamu İlan",
       "ok": false,
       "state": "TEMP_ERROR",
       "count": 0,
-      "note": "Erişim Hatası (HTTP 403)"
+      "note": "Hata: fetch failed"
     },
     "osym": {
       "name": "ÖSYM Başkanlığı",
       "ok": false,
       "state": "TEMP_ERROR",
       "count": 0,
-      "note": "Erişim Hatası (HTTP 404)"
+      "note": "Hata: fetch failed"
     },
     "saglikBakanligi": {
       "name": "T.C. Sağlık Bakanlığı (YHGM)",
@@ -49,10 +49,10 @@
     },
     "adaletBakanligi": {
       "name": "T.C. Adalet Bakanlığı (PGM)",
-      "ok": true,
-      "state": "SUCCESS",
+      "ok": false,
+      "state": "TEMP_ERROR",
       "count": 0,
-      "note": "0 adet Adalet Bakanlığı duyurusu tarandı"
+      "note": "Hata: fetch failed"
     },
     "gsb": {
       "name": "T.C. Gençlik ve Spor Bakanlığı",
@@ -86,8 +86,8 @@
       "name": "Kamu Personel Alım Portalları",
       "ok": true,
       "state": "SUCCESS",
-      "count": 73,
-      "note": "73 adet bağımsız portal ilanı tarandı"
+      "count": 0,
+      "note": "0 adet bağımsız portal ilanı tarandı"
     }
   }
 }
