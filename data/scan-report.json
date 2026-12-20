@@ -1,5 +1,5 @@
 {
-  "lastScanAt": "20.12.2026 21:09:31",
+  "lastScanAt": "21.12.2026 01:59:30",
   "profileUsed": {
     "name": "Ortaöğretim KPSS P94 profili",
     "educationLevel": "Ortaöğretim",
@@ -14,17 +14,17 @@
     "expired": 0
   },
   "notificationSummary": {
-    "sentCount": 1,
-    "skippedCount": 43,
+    "sentCount": 0,
+    "skippedCount": 44,
     "failCount": 0
   },
   "sources": {
     "resmiGazete": {
       "name": "T.C. Resmî Gazete",
-      "ok": true,
-      "state": "SUCCESS",
+      "ok": false,
+      "state": "TEMP_ERROR",
       "count": 0,
-      "note": "0 adet Resmî Gazete personel ilanı tarandı"
+      "note": "Hata: Zaman aşımı (Timeout)"
     },
     "kamuIlan": {
       "name": "Cumhurbaşkanlığı Kamu İlan",
@@ -86,8 +86,8 @@
       "name": "Kamu Personel Alım Portalları",
       "ok": true,
       "state": "SUCCESS",
-      "count": 28,
-      "note": "28 adet bağımsız portal ilanı tarandı"
+      "count": 0,
+      "note": "0 adet bağımsız portal ilanı tarandı"
     }
   }
 }
