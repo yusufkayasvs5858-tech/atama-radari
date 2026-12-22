@@ -1,5 +1,5 @@
 {
-  "lastScanAt": "21.12.2026 23:38:30",
+  "lastScanAt": "22.12.2026 05:58:11",
   "profileUsed": {
     "name": "Ortaöğretim KPSS P94 profili",
     "educationLevel": "Ortaöğretim",
@@ -64,9 +64,9 @@
     "iskur": {
       "name": "T.C. İŞKUR (Kamu Alımları)",
       "ok": true,
-      "state": "SUCCESS",
-      "count": 2,
-      "note": "2 adet İŞKUR kamu duyurusu bulundu"
+      "state": "REACHABLE_NO_SCRAPE",
+      "count": 0,
+      "note": "Erişilebilir (HTTP 200) — ASP.NET form arayüzü nedeniyle genel duyurular izleniyor"
     },
     "kariyerKapisi": {
       "name": "CBİKO Kariyer Kapısı",
@@ -86,8 +86,8 @@
       "name": "Kamu Personel Alım Portalları",
       "ok": true,
       "state": "SUCCESS",
-      "count": 28,
-      "note": "28 adet bağımsız portal ilanı tarandı"
+      "count": 66,
+      "note": "66 adet bağımsız portal ilanı tarandı"
     }
   }
 }
