@@ -1,5 +1,5 @@
 {
-  "lastScanAt": "23.12.2026 03:05:35",
+  "lastScanAt": "23.12.2026 11:05:47",
   "profileUsed": {
     "name": "Ortaöğretim KPSS P94 profili",
     "educationLevel": "Ortaöğretim",
@@ -59,7 +59,7 @@
       "ok": false,
       "state": "TEMP_ERROR",
       "count": 0,
-      "note": "Erişim Hatası (HTTP 404)"
+      "note": "Hata: Zaman aşımı (Timeout)"
     },
     "iskur": {
       "name": "T.C. İŞKUR (Kamu Alımları)",
@@ -86,8 +86,8 @@
       "name": "Kamu Personel Alım Portalları",
       "ok": true,
       "state": "SUCCESS",
-      "count": 60,
-      "note": "60 adet bağımsız portal ilanı tarandı"
+      "count": 25,
+      "note": "25 adet bağımsız portal ilanı tarandı"
     }
   }
 }
