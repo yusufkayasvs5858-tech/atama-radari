@@ -1,5 +1,5 @@
 {
-  "lastScanAt": "24.12.2026 22:45:04",
+  "lastScanAt": "25.12.2026 02:51:48",
   "profileUsed": {
     "name": "Ortaöğretim KPSS P94 profili",
     "educationLevel": "Ortaöğretim",
@@ -77,17 +77,17 @@
     },
     "kariyerNet": {
       "name": "Kariyer.net (Kamu & Memur)",
-      "ok": false,
-      "state": "TEMP_ERROR",
-      "count": 0,
-      "note": "Erişim Hatası (HTTP 403)"
+      "ok": true,
+      "state": "SUCCESS",
+      "count": 4,
+      "note": "4 adet uygun memur/büro ilanı tarandı"
     },
     "kamuHaberPortallari": {
       "name": "Kamu Personel Alım Portalları",
       "ok": true,
       "state": "SUCCESS",
-      "count": 27,
-      "note": "27 adet bağımsız portal ilanı tarandı"
+      "count": 57,
+      "note": "57 adet bağımsız portal ilanı tarandı"
     }
   }
 }
