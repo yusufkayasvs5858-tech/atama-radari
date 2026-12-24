@@ -1,5 +1,5 @@
 {
-  "lastScanAt": "24.12.2026 07:17:00",
+  "lastScanAt": "24.12.2026 15:59:07",
   "profileUsed": {
     "name": "Ortaöğretim KPSS P94 profili",
     "educationLevel": "Ortaöğretim",
@@ -7,14 +7,14 @@
     "kpssScore": 78.08
   },
   "statistics": {
-    "total": 53,
-    "green": 41,
-    "yellow": 12,
+    "total": 57,
+    "green": 44,
+    "yellow": 13,
     "red": 0,
     "expired": 0
   },
   "notificationSummary": {
-    "sentCount": 0,
+    "sentCount": 3,
     "skippedCount": 41,
     "failCount": 0
   },
@@ -31,14 +31,14 @@
       "ok": false,
       "state": "TEMP_ERROR",
       "count": 0,
-      "note": "Hata: fetch failed"
+      "note": "Erişim Hatası (HTTP 403)"
     },
     "osym": {
       "name": "ÖSYM Başkanlığı",
       "ok": false,
       "state": "TEMP_ERROR",
       "count": 0,
-      "note": "Hata: fetch failed"
+      "note": "Erişim Hatası (HTTP 404)"
     },
     "saglikBakanligi": {
       "name": "T.C. Sağlık Bakanlığı (YHGM)",
@@ -49,17 +49,17 @@
     },
     "adaletBakanligi": {
       "name": "T.C. Adalet Bakanlığı (PGM)",
-      "ok": false,
-      "state": "TEMP_ERROR",
+      "ok": true,
+      "state": "SUCCESS",
       "count": 0,
-      "note": "Hata: fetch failed"
+      "note": "0 adet Adalet Bakanlığı duyurusu tarandı"
     },
     "gsb": {
       "name": "T.C. Gençlik ve Spor Bakanlığı",
       "ok": false,
       "state": "TEMP_ERROR",
       "count": 0,
-      "note": "Hata: Zaman aşımı (Timeout)"
+      "note": "Erişim Hatası (HTTP 404)"
     },
     "iskur": {
       "name": "T.C. İŞKUR (Kamu Alımları)",
@@ -86,8 +86,8 @@
       "name": "Kamu Personel Alım Portalları",
       "ok": true,
       "state": "SUCCESS",
-      "count": 0,
-      "note": "0 adet bağımsız portal ilanı tarandı"
+      "count": 25,
+      "note": "25 adet bağımsız portal ilanı tarandı"
     }
   }
 }
