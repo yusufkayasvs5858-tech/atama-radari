@@ -1,5 +1,5 @@
 {
-  "lastScanAt": "25.12.2026 21:08:39",
+  "lastScanAt": "26.12.2026 02:39:07",
   "profileUsed": {
     "name": "Ortaöğretim KPSS P94 profili",
     "educationLevel": "Ortaöğretim",
@@ -7,24 +7,24 @@
     "kpssScore": 78.08
   },
   "statistics": {
-    "total": 51,
-    "green": 39,
+    "total": 52,
+    "green": 40,
     "yellow": 12,
     "red": 0,
     "expired": 0
   },
   "notificationSummary": {
-    "sentCount": 0,
+    "sentCount": 1,
     "skippedCount": 39,
     "failCount": 0
   },
   "sources": {
     "resmiGazete": {
       "name": "T.C. Resmî Gazete",
-      "ok": false,
-      "state": "TEMP_ERROR",
+      "ok": true,
+      "state": "SUCCESS",
       "count": 0,
-      "note": "Hata: fetch failed"
+      "note": "0 adet Resmî Gazete personel ilanı tarandı"
     },
     "kamuIlan": {
       "name": "Cumhurbaşkanlığı Kamu İlan",
@@ -70,10 +70,10 @@
     },
     "kariyerKapisi": {
       "name": "CBİKO Kariyer Kapısı",
-      "ok": false,
-      "state": "TEMP_ERROR",
+      "ok": true,
+      "state": "REACHABLE_NO_SCRAPE",
       "count": 0,
-      "note": "Geçici Hata: fetch failed"
+      "note": "Erişilebilir (HTTP 200) — İstemci SPA arayüzü nedeniyle ana sayfa izleniyor"
     },
     "kariyerNet": {
       "name": "Kariyer.net (Kamu & Memur)",
@@ -86,8 +86,8 @@
       "name": "Kamu Personel Alım Portalları",
       "ok": true,
       "state": "SUCCESS",
-      "count": 0,
-      "note": "0 adet bağımsız portal ilanı tarandı"
+      "count": 65,
+      "note": "65 adet bağımsız portal ilanı tarandı"
     }
   }
 }
